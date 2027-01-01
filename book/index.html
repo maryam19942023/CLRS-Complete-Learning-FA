@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>کتاب تعاملی CLRS | ویرایش سوم</title>
+<style>
+:root{--bg:#101014;--panel:#1b1a20;--muted:#aaa4ae;--text:#f7f1f5;--red:#a52a4a;--line:#39333c;--pink:#ef7895}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.9 Tahoma,Arial,sans-serif}header{padding:28px max(20px,calc((100vw - 1100px)/2));background:linear-gradient(120deg,#30121e,#17151b);border-bottom:1px solid var(--line)}h1{margin:0;font-size:26px}header p{color:#d5c5ce;margin:5px 0 0}.wrap{max-width:1100px;margin:24px auto;padding:0 18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab,button,select,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 14px;background:var(--panel);color:var(--text)}button,.tab{cursor:pointer}.tab.active,button.primary{background:var(--red);border-color:var(--red)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.chapter{display:block;color:var(--text);text-decoration:none;padding:12px;border:1px solid var(--line);border-radius:10px}.chapter:hover{border-color:var(--pink)}.chapter small{display:block;color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.card{min-height:180px;display:grid;place-items:center;text-align:center;font-size:21px;padding:24px;cursor:pointer;background:#241c23;border:1px solid #65404d;border-radius:14px}.answer{color:#ffd2dd}.q{font-size:19px;font-weight:bold}.options{display:grid;gap:9px;margin:14px 0}.options button{text-align:right}.good{border-color:#4b9b75!important}.bad{border-color:#d15c6b!important}a{color:var(--pink)}input{min-width:220px}footer{color:var(--muted);text-align:center;padding:30px}
+</style></head>
+<body><header><h1>کتاب تعاملی CLRS — ویرایش سوم</h1><p>درسنامه فارسی • تمرین فعال • فلش‌کارت • کوییز • نکات کنکوری</p></header>
+<main class="wrap"><nav class="tabs"><button class="tab active" data-tab="chapters">فهرست ۳۵ فصل</button><button class="tab" data-tab="cards">فلش‌کارت</button><button class="tab" data-tab="quiz">کوییز</button><button class="tab" data-tab="strategy">راهنمای مطالعه</button></nav>
+<section id="chapters" class="panel"><div class="row"><input id="search" placeholder="جست‌وجوی فصل یا کلیدواژه..."><span class="muted" id="count"></span></div><div class="grid" id="chapterList" style="margin-top:15px"></div></section>
+<section id="cards" class="panel" hidden><h2>مرور فعال</h2><p class="muted">روی کارت بزن تا پاسخ نمایش داده شود. سپس میزان تسلطت را مشخص کن.</p><div class="row"><span id="cardIndex"></span><span id="score" class="muted"></span></div><div class="card" id="flashcard" tabindex="0">برای شروع روی «کارت بعدی» بزن.</div><div class="row" style="margin-top:12px"><button id="known">بلدم ✓</button><button id="unknown">نیاز به مرور ×</button><button class="primary" id="nextCard">کارت بعدی</button></div></section>
+<section id="quiz" class="panel" hidden><h2>کوییز مفهومی</h2><div class="row"><span id="quizProgress" class="muted"></span><span id="quizScore" class="muted"></span></div><div class="q" id="question"></div><div class="options" id="options"></div><p id="feedback" aria-live="polite"></p><button class="primary" id="nextQuestion">سؤال بعدی</button></section>
+<section id="strategy" class="panel" hidden><h2>چرخه پیشنهادی هر فصل</h2><ol><li>خواندن درسنامه و بازسازی مفهوم بدون حفظ‌کردن جمله‌ها.</li><li>اجرای الگوریتم روی ورودی کوچک و نوشتن trace.</li><li>اثبات درستی با invariant، induction یا exchange argument، متناسب با فصل.</li><li>تحلیل زمان و فضای کمکی؛ توجه به بهترین، متوسط و بدترین حالت.</li><li>مرور فلش‌کارت‌ها و پاسخ به کوییز بدون دیدن پاسخ.</li><li>حل تست زمان‌دار و ثبت علت هر اشتباه.</li></ol><h3>قانون تسلط</h3><p>تا وقتی نتوانستی مفهوم، فرض‌ها، درستی و پیچیدگی را با زبان خودت توضیح بدهی، فصل را تمام‌شده حساب نکن.</p><p class="muted">برای درسنامه کامل هر فصل، روی عنوان آن کلیک کن تا فایل Markdown همان فصل در GitHub باز شود.</p></section>
+</main><footer>CLRS 3rd Edition · مسیر یادگیری فارسی · تمرین با بازیابی فعال</footer>
+<script>
+const chapters=[
+["01","The Role of Algorithms in Computing","نقش الگوریتم‌ها در محاسبات","../chapters/01-the-role-of-algorithms/README.md"],
+["02","Getting Started","شروع کار؛ Insertion Sort و Merge Sort","../chapters/02-getting-started/README.md"],
+["03","Growth of Functions","رشد توابع و نمادهای مجانبی","../chapters/03-growth-of-functions/README.md"],
+["04","Divide-and-Conquer","تقسیم‌و‌حل و روابط بازگشتی","../chapters/04-divide-and-conquer/README.md"],
+["05","Probabilistic Analysis and Randomized Algorithms","تحلیل احتمالاتی و الگوریتم تصادفی","../chapters/05-probabilistic-analysis-randomized-algorithms/README.md"],
+["06","Heapsort","Heap و Heapsort","../chapters/06-heapsort/README.md"],
+["07","Quicksort","Quicksort و Partition","../chapters/07-quicksort/README.md"],
+["08","Sorting in Linear Time","مرتب‌سازی خطی","../chapters/08-sorting-in-linear-time/README.md"],
+["09","Medians and Order Statistics","میانه و آمار ترتیبی","../chapters/09-medians-and-order-statistics/README.md"],
+["10","Elementary Data Structures","ساختمان داده‌های پایه","../chapters/10-elementary-data-structures/README.md"],
+["11","Hash Tables","جدول هش","../chapters/11-hash-tables/README.md"],
+["12","Binary Search Trees","درخت جست‌وجوی دودویی","../chapters/12-binary-search-trees/README.md"],
+["13","Red-Black Trees","درخت قرمز-سیاه","../chapters/13-red-black-trees/README.md"],
+["14","Augmenting Data Structures","افزایش قابلیت ساختمان داده","../chapters/14-augmenting-data-structures/README.md"],
+["15","Dynamic Programming","برنامه‌نویسی پویا","../chapters/15-dynamic-programming/README.md"],
+["16","Greedy Algorithms","الگوریتم‌های حریصانه","../chapters/16-greedy-algorithms/README.md"],
+["17","Amortized Analysis","تحلیل سرشکن","../chapters/17-amortized-analysis/README.md"],
+["18","B-Trees","درخت B","../chapters/18-b-trees/README.md"],
+["19","Fibonacci Heaps","هیپ فیبوناچی","../chapters/19-fibonacci-heaps/README.md"],
+["20","Data Structures for Disjoint Sets","مجموعه‌های مجزا و DSU","../chapters/20-data-structures-for-disjoint-sets/README.md"],
+["21","Elementary Graph Algorithms","الگوریتم‌های پایه گراف","../chapters/21-elementary-graph-algorithms/README.md"],
+["22","Minimum Spanning Trees","درخت پوشای کمینه","../chapters/22-minimum-spanning-trees/README.md"],
+["23","Single-Source Shortest Paths","کوتاه‌ترین مسیر از یک مبدأ","../chapters/23-single-source-shortest-paths/README.md"],
+["24","All-Pairs Shortest Paths","کوتاه‌ترین مسیر همه‌جفتی","../chapters/24-all-pairs-shortest-paths/README.md"],
+["25","Matrix Operations","عملیات ماتریسی","../chapters/25-matrix-operations/README.md"],
+["26","Linear Programming","برنامه‌ریزی خطی","../chapters/26-linear-programming/README.md"],
+["27","Polynomials and the FFT","چندجمله‌ای و FFT","../chapters/27-polynomial-and-the-fft/README.md"],
+["28","Number-Theoretic Algorithms","الگوریتم‌های نظریه اعداد","../chapters/28-number-theoretic-algorithms/README.md"],
+["29","String Matching","تطبیق رشته","../chapters/29-string-matching/README.md"],
+["30","Machine Learning","یادگیری ماشین","../chapters/30-machine-learning/README.md"],
+["31","Introduction to Parallel Algorithms","مقدمه الگوریتم‌های موازی","../chapters/31-introduction-to-parallel-algorithms/README.md"],
+["32","Multithreaded Algorithms","الگوریتم‌های چندریسمانی","../chapters/32-multithreaded-algorithms/README.md"],
+["33","Online Algorithms","الگوریتم‌های آنلاین","../chapters/33-online-algorithms/README.md"],
+["34","NP-Completeness","NP-کامل بودن","../chapters/34-np-completeness/README.md"],
+["35","Approximation Algorithms","الگوریتم‌های تقریبی","../chapters/35-approximation-algorithms/README.md"]];
+const cards=[
+["تعریف الگوریتم چیست؟","دنباله‌ای متناهی و دقیق از مراحل برای حل یک مسئله."],
+["Time Complexity چه چیزی را می‌سنجد؟","رشد زمان اجرا نسبت به اندازه ورودی."],
+["Space Complexity چیست؟","مقدار حافظه موردنیاز نسبت به اندازه ورودی."],
+["Big-O چیست؟","کران بالای مجانبی رشد تابع؛ نه لزوماً کران تنگ."],
+["Big-Ω چیست؟","کران پایین مجانبی رشد تابع."],
+["Big-Θ چیست؟","کران تنگ؛ هم کران بالا و هم پایین."],
+["چرا دو حلقه تو در تو همیشه Θ(n²) نیستند؟","چون تعداد تکرار حلقه داخلی می‌تواند تابعی از اندیس یا شرط باشد."],
+["سه مرحله Divide-and-Conquer؟","Divide، Conquer و Combine."],
+["رابطه Merge Sort چیست؟","T(n)=2T(n/2)+Θ(n)، با جواب Θ(n log n)."],
+["Build-Max-Heap چه زمانی دارد؟","Θ(n)، نه Θ(n log n)."],
+["بدترین زمان Quicksort؟","Θ(n²)، در تقسیم‌های شدیداً نامتوازن."],
+["Counting Sort چه زمانی خطی است؟","Θ(n+k)، وقتی اندازه دامنه k کنترل‌شده باشد."],
+["Binary Search چه پیش‌شرطی دارد؟","داده باید مرتب باشد."],
+["عملیات BST چه زمانی دارند؟","O(h)، وابسته به ارتفاع درخت."],
+["ارتفاع Red-Black Tree؟","O(log n)."],
+["دو ویژگی اصلی Dynamic Programming؟","Optimal substructure و overlapping subproblems."],
+["BFS از چه ساختاری استفاده می‌کند؟","Queue؛ پیمایش سطح‌به‌سطح."],
+["DFS از چه ساختاری استفاده می‌کند؟","Stack یا recursion."],
+["Dijkstra چه شرطی دارد؟","وزن همه یال‌ها نامنفی باشد."],
+["برای اثبات NP-complete بودن A چه می‌کنیم؟","A∈NP و کاهش B≤pA از یک مسئله NP-complete شناخته‌شده."]
+];
+const questions=[
+["کدام نماد کران تنگ مجانبی را نشان می‌دهد؟",["O","Ω","Θ","o"],2,"Θ هم کران بالا و هم پایین را بیان می‌کند."],
+["زمان Build-Max-Heap در بدترین حالت چیست؟",["Θ(log n)","Θ(n)","Θ(n log n)","Θ(n²)"],1,"هزینه ساخت heap خطی است."],
+["کدام الگوریتم به مرتب بودن ورودی نیاز دارد؟",["BFS","Binary Search","DFS","Counting Sort"],1,"Binary Search در هر گام نیمه‌ای را حذف می‌کند و به ترتیب نیاز دارد."],
+["کدام ساختار برای BFS استفاده می‌شود؟",["Stack","Queue","Heap","Hash Table"],1,"Queue ترتیب FIFO را برای پیمایش لایه‌ای حفظ می‌کند."],
+["کدام روش برای وزن منفی یال‌ها مناسب‌تر است؟",["Dijkstra","Bellman-Ford","Prim","Binary Search"],1,"Bellman-Ford می‌تواند یال منفی و چرخه منفی قابل دسترس را بررسی کند."],
+["بدترین زمان Quicksort چیست؟",["Θ(n)","Θ(n log n)","Θ(n²)","Θ(log n)"],2,"تقسیم‌های ۰ و n−۱ باعث رابطه درجه دو می‌شوند."],
+["DP معمولاً به چه دو ویژگی نیاز دارد؟",["Hash و Heap","Optimal substructure و overlapping subproblems","Sorting و Searching","Queue و Stack"],1,"زیرمسئله‌های هم‌پوشان و ساختار بهینه پایه طراحی DP هستند."],
+["در اثبات NP-hard بودن A از چه جهتی کاهش می‌دهیم؟",["A≤pB","B≤pA از B سخت شناخته‌شده","A=B","هیچ‌کدام"],1,"مسئله سخت شناخته‌شده باید به A کاهش یابد."],
+["پیچیدگی BFS با adjacency list چیست؟",["Θ(V²)","Θ(V+E)","Θ(E log V)","Θ(log V)"],1,"هر رأس و هر یال در حد ثابت بررسی می‌شود."],
+["شرط وجود معکوس a پیمانه n چیست؟",["a>n","gcd(a,n)=1","n اول باشد","a زوج باشد"],1,"معکوس پیمانه‌ای دقیقاً وقتی وجود دارد که دو عدد نسبت به هم اول باشند."]
+];
+let cardIndex=0,flipped=false,known=0,missed=0,qi=0,correct=0,answered=false;
+function renderChapters(filter=""){const list=document.getElementById("chapterList");list.innerHTML="";const found=chapters.filter(c=>(c.join(" ").toLowerCase()).includes(filter.toLowerCase()));document.getElementById("count").textContent=found.length+" / 35 فصل";found.forEach(c=>{const a=document.createElement("a");a.className="chapter";a.href=c[3];a.innerHTML="<b>فصل "+c[0]+" · "+c[2]+"</b><small>"+c[1]+"</small>";list.appendChild(a)})}
+document.getElementById("search").addEventListener("input",e=>renderChapters(e.target.value));
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==b.dataset.tab)});
+function showCard(){flipped=false;document.getElementById("flashcard").textContent=cards[cardIndex][0];document.getElementById("cardIndex").textContent="کارت "+(cardIndex+1)+" از "+cards.length;document.getElementById("score").textContent="بلدم: "+known+" · مرور: "+missed}
+document.getElementById("flashcard").onclick=()=>{flipped=!flipped;document.getElementById("flashcard").innerHTML=flipped?'<span class="answer">'+cards[cardIndex][1]+"</span>":cards[cardIndex][0]};
+document.getElementById("flashcard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();document.getElementById("flashcard").click()}};
+document.getElementById("known").onclick=()=>{known++;nextCard()};document.getElementById("unknown").onclick=()=>{missed++;nextCard()};function nextCard(){cardIndex=(cardIndex+1)%cards.length;showCard()}document.getElementById("nextCard").onclick=nextCard;
+function showQuestion(){answered=false;const q=questions[qi];document.getElementById("quizProgress").textContent="سؤال "+(qi+1)+" از "+questions.length;document.getElementById("quizScore").textContent="درست: "+correct;document.getElementById("question").textContent=q[0];document.getElementById("feedback").textContent="";const o=document.getElementById("options");o.innerHTML="";q[1].forEach((v,i)=>{const b=document.createElement("button");b.textContent=String.fromCharCode(65+i)+") "+v;b.onclick=()=>{if(answered)return;answered=true;if(i===q[2]){correct++;b.classList.add("good")}else{b.classList.add("bad");o.children[q[2]].classList.add("good")}document.getElementById("feedback").textContent=q[3];document.getElementById("quizScore").textContent="درست: "+correct};o.appendChild(b)})}
+document.getElementById("nextQuestion").onclick=()=>{qi=(qi+1)%questions.length;if(qi===0)correct=0;showQuestion()};renderChapters();showCard();showQuestion();
+</script></body></html>
